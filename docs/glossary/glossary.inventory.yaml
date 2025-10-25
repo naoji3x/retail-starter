@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "inventory_operations"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語で記述。"
+
+terms:
+  - key: "SOH"
+    ja_alias: "在庫数量（Stock on Hand）"
+    description: "特定ロケーションにおける現在の実在庫数量。販売・引当・調整のたびに更新。"
+    related: ["Allocation", "Stockout"]
+
+  - key: "Allocation"
+    ja_alias: "在庫引当"
+    description: "注文・販売・予約に対して在庫を確保（予約）すること。確定後はSOHから控除される。"
+    related: ["SOH", "Backorder"]
+
+  - key: "Backorder"
+    ja_alias: "バックオーダー"
+    description: "在庫不足でも受注を受け付け、入荷後に出荷する状態。欠品管理と顧客通知が重要。"
+    related: ["Allocation", "Stockout"]
+
+  - key: "Cycle Count"
+    ja_alias: "サイクルカウント（循環棚卸）"
+    description: "全品棚卸の代替として、定期的に一部のSKUを計数し差異を是正する手法。"
+    related: ["Stocktake", "Variance"]
+
+  - key: "Stocktake"
+    ja_alias: "棚卸（実地棚卸）"
+    description: "広い範囲のSKUを一括で計数・照合する活動。決算・期末などに実施。"
+    related: ["Cycle Count"]
+
+  - key: "Inventory Adjustment"
+    ja_alias: "在庫調整"
+    description: "破損・ロス・数え間違い等の理由で在庫数量を手動修正する行為。理由コードの付与が必須。"
+    related: ["Reason Code", "Variance"]
+
+  - key: "Variance"
+    ja_alias: "在庫差異"
+    description: "システム上の数量と実地計数の差。原因分析と承認プロセスが必要。"
+    related: ["Inventory Adjustment", "Cycle Count"]
+
+  - key: "Stockout"
+    ja_alias: "欠品"
+    description: "需要に対して在庫が不足して販売できない状態。販売機会損失の主要因。"
+    related: ["SOH", "Safety Stock"]
+
+  - key: "Overstock"
+    ja_alias: "過剰在庫"
+    description: "最適水準を超える在庫。保管費用・陳腐化リスクを増大させる。"
+    related: ["Safety Stock"]
+
+  - key: "Shrinkage"
+    ja_alias: "減耗（シュリンケージ）"
+    description: "盗難・破損・事務ミス等による在庫の目減り。"
+    related: ["Variance"]
+
+  - key: "Reason Code"
+    ja_alias: "理由コード"
+    description: "在庫調整・返品・値引などの理由を標準化して分類するコード体系。"
+    related: ["Inventory Adjustment", "Return"]
+
+  - key: "Resellable"
+    ja_alias: "再販可"
+    description: "状態が良く販売可能な在庫区分。返品受入後の判定で使用。"
+    related: ["Non-Resellable"]
+
+  - key: "Non-Resellable"
+    ja_alias: "再販不可"
+    description: "破損・期限切れ等で販売不適の在庫区分。廃棄・返送などの処理が必要。"
+    related: ["Resellable"]

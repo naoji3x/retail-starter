@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "basic"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語で記述。"
+
+terms:
+  - key: "SKU"
+    ja_alias: "在庫管理単位"
+    description: "商品を一意に識別するID。棚卸・受入・販売など全ての在庫イベントの基点。"
+    related: ["Variant", "Barcode"]
+
+  - key: "Variant"
+    ja_alias: "バリアント（色／サイズなど）"
+    description: "同一商品の属性違い。色・サイズ・素材などの組み合わせでSKUが分かれる。"
+    related: ["SKU"]
+
+  - key: "Barcode"
+    ja_alias: "バーコード"
+    description: "EAN/UPC/Code128等で表現される機械読取コード。入出庫・販売時のスキャンに使用。"
+    related: ["SKU"]
+
+  - key: "Location"
+    ja_alias: "ロケーション（拠点）"
+    description: "在庫を保持・移動する物理（店舗・倉庫・バックヤード）または論理的な場所。"
+    related: ["SOH"]
+
+  - key: "Lead Time"
+    ja_alias: "リードタイム"
+    description: "発注から販売可能になるまでの経過時間。ROP計算や補充計画の重要パラメータ。"
+    related: ["Reorder Point", "Safety Stock"]
+
+  - key: "Safety Stock"
+    ja_alias: "安全在庫"
+    description: "需要・供給の変動に備えるために保持するバッファ在庫。"
+    related: ["Reorder Point"]
+
+  - key: "Reorder Point"
+    ja_alias: "発注点（ROP）"
+    description: "在庫がこの水準に達したら補充発注を開始する閾値。一般式：ROP = 平均日販×リードタイム + 安全在庫。"
+    related: ["Safety Stock", "Lead Time"]
+
+  - key: "KPI"
+    ja_alias: "重要業績評価指標"
+    description: "目標に対する進捗を測る指標。例：欠品率、在庫差異率、在庫回転日数など。"
+    related: ["SSOT"]
+
+  - key: "SSOT"
+    ja_alias: "単一の真実の源泉"
+    description: "組織全体で信頼される唯一の正規データ源。二重管理や矛盾を回避する。"
+
+  - key: "Gross Margin"
+    ja_alias: "売上総利益"
+    description: "売上高から売上原価（COGS）を差し引いた利益指標。粗利改善のモニタリングに用いる。"
+    related: ["COGS"]
+
+  - key: "COGS"
+    ja_alias: "売上原価"
+    description: "販売に直接紐づく仕入原価・加工原価等の合計。粗利計算の基礎。"
+    related: ["Gross Margin"]

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "sales"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語で記述。"
+
+terms:
+  - key: "Sale"
+    ja_alias: "販売（売上）"
+    description: "顧客との取引により商品が引き渡され対価が発生するイベント。POSで登録され、在庫に反映。"
+    related: ["Allocation", "Return", "Receipt"]
+
+  - key: "Return"
+    ja_alias: "返品"
+    description: "購入済み商品の返却。再販可否の判定に応じて在庫を戻入または廃棄区分に計上。"
+    related: ["Resellable", "Non-Resellable", "Refund"]
+
+  - key: "Refund"
+    ja_alias: "返金"
+    description: "返品に伴い代金を返すこと。原則として支払方法と同一手段で処理。"
+    related: ["Return"]
+
+  - key: "Receipt"
+    ja_alias: "レシート／領収書"
+    description: "取引の証憑。店舗情報・日時・品目・税額・返品ポリシー等の法定記載を含む。"
+
+  - key: "Markdown"
+    ja_alias: "値引き"
+    description: "販売価格を手動で減額すること。上限や承認ルールはビジネスルールで定義。"
+    related: ["Business Rules"]
+
+  - key: "Tax Class"
+    ja_alias: "税区分"
+    description: "商品・取引に適用する税率や軽減税率の区分。レシート表示・会計連携に影響。"
+
+  - key: "Promotion"
+    ja_alias: "プロモーション"
+    description: "割引やクーポン、セット割などの販売促進施策。MVPでは複雑施策は対象外とする場合が多い。"

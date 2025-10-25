@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "reporting_analytics"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語。"
+terms:
+  - key: "Inventory Report"
+    ja_alias: "在庫レポート（現在庫一覧）"
+    description: "ロケーション別の在庫一覧を出力する定型レポート。SOH、在庫価額、更新日時を含む。"
+
+  - key: "Movement History"
+    ja_alias: "在庫移動履歴"
+    description: "入庫・出庫・移動・調整・返品など在庫イベントの時系列一覧。"
+
+  - key: "Receiving Variance"
+    ja_alias: "受入差異"
+    description: "予定数量と受入実績数量の差。原因分析の対象。"
+
+  - key: "Loss and Damage Report"
+    ja_alias: "ロス／破損レポート"
+    description: "理由コード別の在庫減耗を集計するレポート。"
+
+  - key: "KPI Dashboard"
+    ja_alias: "KPIダッシュボード"
+    description: "欠品率、在庫差異率、在庫回転日数等の主要指標を可視化する画面。"

@@ -1,0 +1,103 @@
+{
+  "$id": "https://example.com/schemas/glossary.schema.json",
+  "title": "Glossary YAML Schema",
+  "description": "Schema for glossary.<block>.yaml files: English keys, Japanese alias, Japanese description.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "terms"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "last_updated",
+        "locale",
+        "block",
+        "version"
+      ],
+      "properties": {
+        "last_updated": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string",
+          "const": "ja"
+        },
+        "block": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "inventory_operations",
+            "sales",
+            "pricing_promotion",
+            "reporting_analytics",
+            "integration_io",
+            "users_access_control",
+            "workflow_state",
+            "notifications_jobs",
+            "audit_logging",
+            "error_exception_handling",
+            "localization_internationalization",
+            "configuration_parameters"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "ja_alias",
+          "description"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9 \\-_/()]*$",
+            "description": "English key. Use common acronyms (e.g., SOH) or Title Case words."
+          },
+          "ja_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "synonyms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "abbr": {
+            "type": "string"
+          },
+          "formula": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

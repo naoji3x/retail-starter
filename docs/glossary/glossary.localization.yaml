@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "localization_internationalization"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語。"
+terms:
+  - key: "Locale"
+    ja_alias: "ロケール"
+    description: "言語・地域設定（言語、通貨、日付・数値の表記ルールを含む）。"
+
+  - key: "Rounding"
+    ja_alias: "丸め"
+    description: "税計算・合計時の端数処理ルール。"
+
+  - key: "Tax Display"
+    ja_alias: "税表示"
+    description: "内税／外税、税率表示、インボイス記載方式などの表示ルール。"

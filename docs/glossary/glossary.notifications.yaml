@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "notifications_jobs"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語。"
+terms:
+  - key: "Alert"
+    ja_alias: "アラート"
+    description: "特定条件（欠品・下限到達など）で送る通知。"
+
+  - key: "Scheduled Job"
+    ja_alias: "スケジュールジョブ"
+    description: "所定の時間や間隔で実行されるバッチ処理。例：日次売上サマリ出力。"
+
+  - key: "Escalation"
+    ja_alias: "エスカレーション"
+    description: "対応遅延や重大度に応じて通知先・手段を引き上げること。"

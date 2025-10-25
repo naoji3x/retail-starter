@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "pricing_promotion"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語。"
+terms:
+  - key: "List Price"
+    ja_alias: "標準売価"
+    description: "通常販売時の基準価格。MVPでは店舗横断で単一価格を採用する。"
+    related: ["Markdown", "Promotion", "Tax Class"]
+
+  - key: "Markdown"
+    ja_alias: "値引き（マークダウン）"
+    description: "販売時に手動で価格を下げる操作。上限・承認ルールはビジネスルールで定義。"
+    related: ["Business Rules"]
+
+  - key: "Promotion"
+    ja_alias: "プロモーション"
+    description: "割引・クーポン・セット割などの販促施策。MVPでは複雑施策は対象外とする。"
+    related: ["Coupon"]
+
+  - key: "Coupon"
+    ja_alias: "クーポン"
+    description: "割引コードまたは媒体。適用条件・併用可否・優先度はルールで管理。"
+    related: ["Promotion"]
+
+  - key: "Tax Class"
+    ja_alias: "税区分"
+    description: "商品・取引に適用する税率や軽減税率の区分。"

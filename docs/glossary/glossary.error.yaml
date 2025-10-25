@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "error_exception_handling"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語。"
+terms:
+  - key: "Retry"
+    ja_alias: "リトライ"
+    description: "一時的失敗時に同処理を再試行すること。回数・間隔・バックオフを制御。"
+
+  - key: "Fallback"
+    ja_alias: "フォールバック"
+    description: "失敗時に代替手段を用いて限定的に機能を提供すること。"
+
+  - key: "Queue"
+    ja_alias: "キュー"
+    description: "処理を一時保存し、後で再実行する仕組み。オフライン時の再同期に用いる。"

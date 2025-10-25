@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../tools/schemas/glossary.schema.json
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "ja"
+  block: "integration_io"
+  version: "0.2.0"
+  note: "キーは英語、別名は日本語、説明は日本語。"
+terms:
+  - key: "Import"
+    ja_alias: "インポート"
+    description: "外部ファイルやシステムからデータを取り込む処理。MVPではCSVが主。"
+
+  - key: "Export"
+    ja_alias: "エクスポート"
+    description: "システム内データを外部へ出力する処理。MVPでは在庫一覧や発注提案をCSV出力。"
+
+  - key: "API"
+    ja_alias: "API（アプリケーションプログラミングインターフェース）"
+    description: "外部連携のためのソフトウェアインターフェース。MVP段階では将来拡張対象。"
+
+  - key: "EDI"
+    ja_alias: "EDI（電子データ交換）"
+    description: "取引先との標準化データ交換。MVPでは対象外とする場合が多い。"

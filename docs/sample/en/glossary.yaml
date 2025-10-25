@@ -1,0 +1,104 @@
+meta:
+  last_updated: "2025-10-25 (Asia/Tokyo)"
+  locale: "en-ja"
+  source: "inventory-first retail system"
+  version: "0.1.0"
+terms:
+  - key: SKU
+    en: "Stock Keeping Unit — a unique item identifier used for inventory tracking."
+    ja: "在庫管理単位。商品を一意に識別するID。"
+    synonyms: ["item code", "product code"]
+    related: ["Variant", "Barcode"]
+  - key: Variant
+    en: "A specific variation of a product (e.g., color, size)."
+    ja: "商品のバリエーション（例：色、サイズ）。"
+    related: ["SKU", "Parent Product"]
+  - key: Barcode
+    en: "Machine-readable code (EAN/UPC/Code128) used for scanning items."
+    ja: "機械で読み取るコード（EAN/UPC/Code128など）。"
+    related: ["SKU"]
+  - key: Location
+    en: "A physical inventory node such as a store, warehouse, or backroom."
+    ja: "在庫拠点（店舗、倉庫、バックヤードなど）。"
+  - key: SOH
+    en: "Stock on Hand — current on-hand quantity at a location."
+    ja: "在庫数量（その拠点に実在する在庫）。"
+    synonyms: ["On-hand", "OH Qty"]
+    related: ["Allocation", "Stockout"]
+  - key: Allocation
+    en: "The act of reserving stock to fulfill an order or transaction."
+    ja: "注文や取引のために在庫を引き当てること。"
+    related: ["SOH", "Backorder"]
+  - key: Backorder
+    en: "Customer order accepted despite insufficient stock; to be fulfilled later."
+    ja: "在庫不足でも受注し、後日出荷する状態。"
+    related: ["Allocation", "Stockout"]
+  - key: Safety Stock
+    en: "Buffer inventory held to mitigate variability in demand or supply."
+    ja: "需要/供給の変動に備える安全在庫。"
+    related: ["Reorder Point", "Lead Time"]
+  - key: Reorder Point
+    abbr: ROP
+    en: "Inventory level at which a replenishment order should be triggered."
+    ja: "発注点。補充発注を開始すべき在庫水準。"
+    formula: "ROP = (Average Daily Demand × Lead Time) + Safety Stock"
+    related: ["Safety Stock", "Lead Time"]
+  - key: Lead Time
+    en: "Elapsed time from ordering to stock being available for sale."
+    ja: "発注から販売可能になるまでの経過時間。"
+    related: ["Reorder Point"]
+  - key: Cycle Count
+    en: "Periodic counting of a subset of inventory instead of full physical stocktake."
+    ja: "全品棚卸の代わりに一部在庫を定期的に数える方法（循環棚卸）。"
+    related: ["Stocktake", "Variance"]
+  - key: Stocktake
+    en: "Physical inventory count across all or large portions of items."
+    ja: "全体的な実地棚卸。"
+  - key: Inventory Adjustment
+    en: "A manual change to on-hand quantity with a reason code (e.g., loss, damage)."
+    ja: "在庫数量の手動修正（ロス、破損などの理由コード付き）。"
+  - key: Variance
+    en: "Difference between system quantity and counted physical quantity."
+    ja: "システム数量と実地数量の差異。"
+    related: ["Cycle Count", "Inventory Adjustment"]
+  - key: Stockout
+    en: "A condition in which demand cannot be fulfilled due to insufficient stock."
+    ja: "需要に対して在庫が不足し、販売できない状態。"
+    related: ["SOH", "Safety Stock"]
+  - key: Overstock
+    en: "Excess inventory beyond optimal levels, increasing holding costs."
+    ja: "最適水準を超える在庫。保管コストの増加要因。"
+  - key: Gross Margin
+    en: "Net sales minus cost of goods sold (COGS); profitability indicator."
+    ja: "売上総利益（売上高−売上原価）。"
+    related: ["COGS"]
+  - key: Shrinkage
+    en: "Inventory loss due to theft, damage, or administrative errors."
+    ja: "盗難・破損・事務ミス等による在庫減耗（シュリンケージ）。"
+  - key: Return
+    en: "Customer returns a purchased item; may be resellable or non-resellable."
+    ja: "購入品の返品。再販可/不可を判定。"
+    related: ["Resellable", "Non-Resellable"]
+  - key: Resellable
+    en: "Returned or received goods suitable for sale."
+    ja: "再販可能な状態の在庫。"
+  - key: Non-Resellable
+    en: "Goods not suitable for sale (e.g., damaged, expired)."
+    ja: "再販不可の在庫（破損・期限切れ等）。"
+  - key: Reason Code
+    en: "Standardized code categorizing the reason for a transaction or adjustment."
+    ja: "取引や在庫調整の理由を分類する標準コード。"
+  - key: BOPIS
+    en: "Buy Online, Pick Up In Store."
+    ja: "ECで購入し、店舗で受け取る方式。"
+    related: ["BORIS"]
+  - key: BORIS
+    en: "Buy Online, Return In Store."
+    ja: "ECで購入し、店舗で返品する方式。"
+    related: ["BOPIS"]
+  - key: SSOT
+    en: "Single Source of Truth — a central, authoritative data source."
+    ja: "単一の真実の源泉。信頼できる中核データのこと。"
+  - key: KPI
+    en: "Key Performance Indicator — a metric to measure progress toward goals."
+    ja: "重要業績評価指標。目標に対する進捗を測る指標。"
