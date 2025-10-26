@@ -1,9 +1,9 @@
-%% ER: Integration & I/O
-%% Last updated: 2025-10-25 (Asia/Tokyo)
+# ER: Integration & I/O
+```mermaid
 erDiagram
-  IMPORT_JOB ||--|{ IMPORT_FILE } : "uses"
-  EXPORT_JOB ||--|{ EXPORT_FILE } : "generates"
-  API_CLIENT ||--o{ API_TOKEN } : "auth"
+  IMPORT_JOB ||--|{ IMPORT_FILE : "uses"
+  EXPORT_JOB ||--|{ EXPORT_FILE : "generates"
+  API_CLIENT ||--o{ API_TOKEN : "auth"
 
   IMPORT_JOB {
     string id PK
@@ -15,7 +15,7 @@ erDiagram
   }
   IMPORT_FILE {
     string id PK
-    string import_job_id FK -> IMPORT_JOB.id
+    string import_job_id FK
     string filename
     integer row_count
     integer error_count
@@ -28,7 +28,7 @@ erDiagram
   }
   EXPORT_FILE {
     string id PK
-    string export_job_id FK -> EXPORT_JOB.id
+    string export_job_id FK
     string filename
     string format
     integer size_bytes
@@ -40,8 +40,9 @@ erDiagram
   }
   API_TOKEN {
     string id PK
-    string api_client_id FK -> API_CLIENT.id
+    string api_client_id FK
     datetime issued_at
     datetime expires_at
     string revoked
   }
+```

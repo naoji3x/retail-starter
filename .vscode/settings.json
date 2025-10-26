@@ -11,9 +11,11 @@
     "RACI",
     "Resellable",
     "SSOT",
+    "stackable",
     "Stockout",
     "Stocktake",
-    "systemization"
+    "systemization",
+    "TAXCLASS"
   ],
   "yaml.schemas": {
     "${workspaceFolder}/schemas/glossary.schema.json": [

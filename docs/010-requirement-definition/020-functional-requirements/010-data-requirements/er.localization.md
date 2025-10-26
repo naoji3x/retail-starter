@@ -1,8 +1,8 @@
-%% ER: Localization / Internationalization
-%% Last updated: 2025-10-25 (Asia/Tokyo)
+# ER: Localization / Internationalization
+```mermaid
 erDiagram
-  LOCALE ||--o{ CURRENCY } : "uses"
-  TAX_RULE ||--o{ TAXCLASS } : "assigns"
+  LOCALE ||--o{ CURRENCY : "uses"
+  TAX_RULE ||--o{ TAXCLASS : "assigns"
 
   LOCALE {
     string code PK
@@ -25,3 +25,4 @@ erDiagram
     datetime valid_from
     datetime valid_to
   }
+```

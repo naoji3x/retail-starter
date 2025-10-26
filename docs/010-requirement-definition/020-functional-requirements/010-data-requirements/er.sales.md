@@ -1,16 +1,16 @@
-%% ER: Sales
-%% Last updated: 2025-10-25 (Asia/Tokyo)
+# ER: Sales
+```mermaid
 erDiagram
-  SALE ||--|{ SALE_LINE } : "has"
-  SALE ||--o{ PAYMENT } : "paid by"
-  SALE ||--o{ RETURN } : "may create"
-  RETURN ||--|{ RETURN_LINE } : "has"
-  SKU ||--o{ SALE_LINE } : "sold"
-  SKU ||--o{ RETURN_LINE } : "returned"
+  SALE ||--|{ SALE_LINE : "has"
+  SALE ||--o{ PAYMENT : "paid by"
+  SALE ||--o{ RETURN : "may create"
+  RETURN ||--|{ RETURN_LINE : "has"
+  SKU ||--o{ SALE_LINE : "sold"
+  SKU ||--o{ RETURN_LINE : "returned"
 
   SALE {
     string id PK
-    string location_id FK -> LOCATION.id
+    string location_id FK
     string customer_id
     datetime sold_at
     decimal total_gross
@@ -20,8 +20,8 @@ erDiagram
   }
   SALE_LINE {
     string id PK
-    string sale_id FK -> SALE.id
-    string sku_id FK -> SKU.id
+    string sale_id FK
+    string sku_id FK
     integer qty
     decimal unit_price
     decimal discount
@@ -29,7 +29,7 @@ erDiagram
   }
   PAYMENT {
     string id PK
-    string sale_id FK -> SALE.id
+    string sale_id FK
     string method
     decimal amount
     string txn_ref
@@ -37,18 +37,19 @@ erDiagram
   }
   RETURN {
     string id PK
-    string sale_id FK -> SALE.id
-    string location_id FK -> LOCATION.id
-    string reason_code_id FK -> REASON_CODE.id
+    string sale_id FK
+    string location_id FK
+    string reason_code_id FK
     datetime returned_at
     string status
   }
   RETURN_LINE {
     string id PK
-    string return_id FK -> RETURN.id
-    string sale_line_id FK -> SALE_LINE.id
-    string sku_id FK -> SKU.id
+    string return_id FK
+    string sale_line_id FK
+    string sku_id FK
     integer qty
     string resellable
     decimal refund_amount
   }
+```

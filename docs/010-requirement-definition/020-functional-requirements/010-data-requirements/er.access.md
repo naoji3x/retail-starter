@@ -1,4 +1,4 @@
-# ER Diagram: Users & Access Control
+# ER: Users & Access Control
 
 ```mermaid
 erDiagram

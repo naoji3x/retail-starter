@@ -1,7 +1,8 @@
-%% ER: Configuration & Parameters
-%% Last updated: 2025-10-25 (Asia/Tokyo)
+# ER: Configuration & Parameters
+
+```mermaid
 erDiagram
-  CONFIG_SCOPE ||--o{ CONFIG_PARAM } : "has"
+  CONFIG_SCOPE ||--o{ CONFIG_PARAM : "has"
 
   CONFIG_SCOPE {
     string id PK
@@ -10,10 +11,11 @@ erDiagram
   }
   CONFIG_PARAM {
     string id PK
-    string scope_id FK -> CONFIG_SCOPE.id
+    string scope_id FK
     string key
     string value
     string type
     datetime updated_at
     string updated_by
   }
+```

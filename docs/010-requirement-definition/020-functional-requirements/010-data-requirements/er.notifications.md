@@ -1,8 +1,9 @@
-%% ER: Notifications & Jobs
-%% Last updated: 2025-10-25 (Asia/Tokyo)
+# ER: Notifications & Jobs
+
+```mermaid
 erDiagram
-  NOTIFICATION_RULE ||--o{ ALERT_EVENT } : "triggers"
-  SCHEDULED_JOB ||--o{ JOB_RUN } : "runs"
+  NOTIFICATION_RULE ||--o{ ALERT_EVENT : "triggers"
+  SCHEDULED_JOB ||--o{ JOB_RUN : "runs"
 
   NOTIFICATION_RULE {
     string id PK
@@ -14,7 +15,7 @@ erDiagram
   }
   ALERT_EVENT {
     string id PK
-    string rule_id FK -> NOTIFICATION_RULE.id
+    string rule_id FK
     string entity_ref
     string severity
     datetime occurred_at
@@ -28,9 +29,10 @@ erDiagram
   }
   JOB_RUN {
     string id PK
-    string job_id FK -> SCHEDULED_JOB.id
+    string job_id FK
     datetime started_at
     datetime finished_at
     string status
     string log_url
   }
+```

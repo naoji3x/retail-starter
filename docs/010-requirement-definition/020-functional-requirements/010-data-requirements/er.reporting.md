@@ -1,9 +1,10 @@
-%% ER: Reporting & Analytics (logical)
-%% Last updated: 2025-10-25 (Asia/Tokyo)
+# ER: Reporting & Analytics (logical)
+
+```mermaid
 erDiagram
-  REPORT_DEFINITION ||--o{ REPORT_SCHEDULE } : "scheduled"
-  REPORT_RUN ||--|{ REPORT_OUTPUT } : "produces"
-  REPORT_DEFINITION ||--o{ REPORT_RUN } : "executes"
+  REPORT_DEFINITION ||--o{ REPORT_SCHEDULE : "scheduled"
+  REPORT_RUN ||--|{ REPORT_OUTPUT : "produces"
+  REPORT_DEFINITION ||--o{ REPORT_RUN : "executes"
 
   REPORT_DEFINITION {
     string id PK
@@ -14,7 +15,7 @@ erDiagram
   }
   REPORT_SCHEDULE {
     string id PK
-    string report_definition_id FK -> REPORT_DEFINITION.id
+    string report_definition_id FK
     string cron
     string channel
     string recipients
@@ -22,15 +23,16 @@ erDiagram
   }
   REPORT_RUN {
     string id PK
-    string report_definition_id FK -> REPORT_DEFINITION.id
+    string report_definition_id FK
     datetime started_at
     datetime finished_at
     string status
   }
   REPORT_OUTPUT {
     string id PK
-    string report_run_id FK -> REPORT_RUN.id
+    string report_run_id FK
     string format
     string url
     integer size_bytes
   }
+```
